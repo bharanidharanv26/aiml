@@ -25,7 +25,6 @@ while nodes:
 
     current = nodes.pop(best)
 
-    f = current[0]
     g = current[1]
     node = current[2]
 
@@ -48,10 +47,9 @@ while nodes:
             parent[neighbour] = node
 
             new_f = new_cost + h[neighbour]
-
             nodes.append([new_f, new_cost, neighbour])
 
-# Find the path
+# Find the shortest path
 if 'G' in visited:
 
     path = []
