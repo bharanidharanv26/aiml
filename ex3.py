@@ -28,6 +28,7 @@ X = df[['longitude', 'latitude', 'housing_median_age',
         'total_rooms', 'total_bedrooms', 'population',
         'households', 'median_income']]
 
+
 y = df['median_house_value']
 
 # Split dataset
