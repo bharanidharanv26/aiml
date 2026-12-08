@@ -9,7 +9,7 @@ def display():
         print(board[i], '|', board[i+1], '|', board[i+2])
         print('--+---+--')
 
-# Check winner
+# Check winner  
 def winner():
     lines = [
         [0,1,2], [3,4,5], [6,7,8],
