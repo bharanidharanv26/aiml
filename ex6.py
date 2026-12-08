@@ -15,33 +15,32 @@ print("Shape:", df.shape)
 print("Missing Values:", df.isnull().sum().sum())
 
 # 4. Select input columns
-X = df[['Annual Income (k$)', 'Spending Score (1-100)']].dropna()
+X = df[['Annual Income (k$)', 'Spending Score (1-100)']]
+X = X.dropna()
 
-# 5. Elbow Method
+
+# Elbow Method
 wcss = []
 
 for i in range(1, 11):
-    model = KMeans(n_clusters=i, random_state=42, n_init=10)
+    model = KMeans(n_clusters=i)
     model.fit(X)
     wcss.append(model.inertia_)
 
-plt.plot(range(1, 11), wcss, marker='o')
+plt.plot(wcss)
 plt.xlabel("Number of Clusters")
 plt.ylabel("WCSS")
-plt.title("Elbow Method")
 plt.show()
 
-# 6. Apply K-Means
-model = KMeans(n_clusters=5, random_state=42, n_init=10)
-df = df.loc[X.index].copy()
+# Apply K-Means
+model = KMeans(n_clusters=5)
 df['Cluster'] = model.fit_predict(X)
 
-# 7. Display results
+# Display Results
 print(df.head())
 
-# 8. Visualize clusters
+# Visualize Clusters
 plt.scatter(X.iloc[:, 0], X.iloc[:, 1], c=df['Cluster'])
 plt.xlabel("Annual Income")
 plt.ylabel("Spending Score")
-plt.title("K-Means Clustering")
 plt.show()
