@@ -1,5 +1,5 @@
 
-# Support Vector Machine using Wine Quality Dataset
+# Support Vector Machine (SVM)
 
 # 1. Import libraries
 import pandas as pd
@@ -14,49 +14,44 @@ df = pd.read_csv("winequality-red.csv", sep=';')
 
 # 3. Explore dataset
 print(df.head())
-print("Shape:", df.shape)
-
-# 4. Check missing values and duplicates
+print("Dataset Shape:", df.shape)
 print("Missing Values:", df.isnull().sum().sum())
 print("Duplicates:", df.duplicated().sum())
 
-# 5. Clean dataset
+# 4. Clean dataset
 df = df.drop_duplicates()
-df = df.fillna(df.median())
+df = df.dropna()
 
-# 6. Separate input and output
+# 5. Select input and output
 X = df.drop('quality', axis=1)
 y = df['quality']
 
-# Split dataset
+# 6. Split dataset
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42
 )
 
-# Feature scaling
+# 7. Scale the data
 sc = StandardScaler()
 X_train = sc.fit_transform(X_train)
 X_test = sc.transform(X_test)
 
-# 7. Build and train SVM model
+# 8. Build and train SVM model
 model = SVC(kernel='linear')
 model.fit(X_train, y_train)
 
-# 8. Predict
+# 9. Predict and evaluate
 pred = model.predict(X_test)
 
-print("Predictions:", pred)
-
-# 9. Evaluate model
+print("\nSVM Results")
 print("Accuracy:", accuracy_score(y_test, pred))
-print("Confusion Matrix:")
-print(confusion_matrix(y_test, pred))
+print("Confusion Matrix:\n", confusion_matrix(y_test, pred))
 
 # 10. Visualize results
-plt.scatter(range(len(pred)), y_test, label="Actual")
-plt.scatter(range(len(pred)), pred, label="Predicted")
+plt.scatter(range(len(y_test)), y_test, label='Actual')
+plt.scatter(range(len(pred)), pred, label='Predicted')
 plt.xlabel("Test Samples")
 plt.ylabel("Wine Quality")
-plt.title("SVM - Wine Quality Prediction")
+plt.title("Actual vs Predicted Wine Quality")
 plt.legend()
 plt.show()
