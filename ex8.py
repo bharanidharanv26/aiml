@@ -39,9 +39,7 @@ model = tf.keras.Sequential([
 ])
 
 # 8. Compile and train model
-model.compile(optimizer='adam',
-              loss='binary_crossentropy',
-              metrics=['accuracy'])
+model.compile(optimizer='adam',loss='binary_crossentropy', metrics=['accuracy'])
 
 history = model.fit(X_train, y_train, epochs=50, batch_size=32)
 
