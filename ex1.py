@@ -1,6 +1,7 @@
 
 # A* Search Algorithm
 
+# Grid
 grid = [
     [0, 0, 0],
     [1, 1, 0],
@@ -10,17 +11,15 @@ grid = [
 start = (0, 0)
 goal = (2, 2)
 
-nodes = [[4, 0, start]]
-parent = {start: None}
+# Initialize
+nodes = [(4, start)]
 cost = {start: 0}
+parent = {start: None}
 
+# A* Algorithm
 while nodes:
-
     nodes.sort()
-    f, g, current = nodes.pop(0)
-
-    if g != cost[current]:
-        continue
+    f, current = nodes.pop(0)
 
     if current == goal:
         break
@@ -28,28 +27,25 @@ while nodes:
     x, y = current
 
     for dx, dy in [(0,1), (1,0), (0,-1), (-1,0)]:
-
         nx = x + dx
         ny = y + dy
-        neighbour = (nx, ny)
+        next_pos = (nx, ny)
 
         if 0 <= nx < 3 and 0 <= ny < 3 and grid[nx][ny] == 0:
 
-            new_cost = g + 1
+            new_cost = cost[current] + 1
 
-            if neighbour not in cost or new_cost < cost[neighbour]:
-
-                cost[neighbour] = new_cost
-                parent[neighbour] = current
+            if next_pos not in cost or new_cost < cost[next_pos]:
+                cost[next_pos] = new_cost
+                parent[next_pos] = current
 
                 h = abs(nx - 2) + abs(ny - 2)
                 f = new_cost + h
 
-                nodes.append([f, new_cost, neighbour])
+                nodes.append((f, next_pos))
 
-# Find shortest path
+# Find Shortest Path
 if goal in parent:
-
     path = []
     current = goal
 
@@ -61,6 +57,5 @@ if goal in parent:
 
     print("Shortest Path:", path)
     print("Total Cost:", cost[goal])
-
 else:
     print("No Path Found")
