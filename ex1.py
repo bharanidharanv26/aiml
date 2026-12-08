@@ -1,69 +1,66 @@
 
-graph = {
-    'A': [('B', 1), ('C', 4)],
-    'B': [('D', 2), ('E', 5)],
-    'C': [('E', 1)],
-    'D': [('G', 5)],
-    'E': [('G', 2)],
-    'G': []
-}
+# A* Search Algorithm
 
-h = {'A': 5, 'B': 4, 'C': 2, 'D': 5, 'E': 1, 'G': 0}
+grid = [
+    [0, 0, 0],
+    [1, 1, 0],
+    [0, 0, 0]
+]
 
-nodes = [[5, 0, 'A']]
-parent = {'A': None}
-cost = {'A': 0}
-visited = []
+start = (0, 0)
+goal = (2, 2)
+
+nodes = [[4, 0, start]]
+parent = {start: None}
+cost = {start: 0}
 
 while nodes:
 
-    best = 0
+    nodes.sort()
+    f, g, current = nodes.pop(0)
 
-    for i in range(len(nodes)):
-        if nodes[i][0] < nodes[best][0]:
-            best = i
-
-    current = nodes.pop(best)
-
-    g = current[1]
-    node = current[2]
-
-    if g != cost[node]:
+    if g != cost[current]:
         continue
 
-    visited.append(node)
-    print("Visited:", node)
-
-    if node == 'G':
+    if current == goal:
         break
 
-    for neighbour, weight in graph[node]:
+    x, y = current
 
-        new_cost = g + weight
+    for dx, dy in [(0,1), (1,0), (0,-1), (-1,0)]:
 
-        if neighbour not in cost or new_cost < cost[neighbour]:
+        nx = x + dx
+        ny = y + dy
+        neighbour = (nx, ny)
 
-            cost[neighbour] = new_cost
-            parent[neighbour] = node
+        if 0 <= nx < 3 and 0 <= ny < 3 and grid[nx][ny] == 0:
 
-            new_f = new_cost + h[neighbour]
-            nodes.append([new_f, new_cost, neighbour])
+            new_cost = g + 1
 
-# Find the shortest path
-if 'G' in visited:
+            if neighbour not in cost or new_cost < cost[neighbour]:
+
+                cost[neighbour] = new_cost
+                parent[neighbour] = current
+
+                h = abs(nx - 2) + abs(ny - 2)
+                f = new_cost + h
+
+                nodes.append([f, new_cost, neighbour])
+
+# Find shortest path
+if goal in parent:
 
     path = []
-    node = 'G'
+    current = goal
 
-    while node is not None:
-        path.append(node)
-        node = parent[node]
+    while current is not None:
+        path.append(current)
+        current = parent[current]
 
     path.reverse()
 
-    print("\nGoal Reached!")
     print("Shortest Path:", path)
-    print("Total Cost:", cost['G'])
+    print("Total Cost:", cost[goal])
 
 else:
     print("No Path Found")
