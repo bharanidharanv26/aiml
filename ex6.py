@@ -34,7 +34,9 @@ plt.show()
 
 # Apply K-Means
 model = KMeans(n_clusters=5)
-df['Cluster'] = model.fit_predict(X)
+model.fit(X)
+pred = model.predict(X)
+df['Cluster'] = pred
 
 # Display Results
 print(df.head())
