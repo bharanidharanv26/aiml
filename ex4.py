@@ -51,9 +51,7 @@ print("Accuracy:", accuracy_score(y_test, pred2))
 print("Confusion Matrix:\n", confusion_matrix(y_test, pred2))
 
 # 9. Compare accuracy
-plt.bar(['Decision Tree', 'Random Forest'],
-        [accuracy_score(y_test, pred1),
-         accuracy_score(y_test, pred2)])
+plt.bar(['Decision Tree', 'Random Forest'],[accuracy_score(y_test, pred1), accuracy_score(y_test, pred2)])
 plt.ylabel("Accuracy")
 plt.title("Model Comparison")
 plt.show()
